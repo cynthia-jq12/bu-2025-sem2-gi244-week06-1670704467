@@ -13,6 +13,7 @@ public class PlayerControllerExam03 : MonoBehaviour
     private float horizontalInput;
     private InputAction moveAction;
     private InputAction shootAction;
+    private float firetimer;
 
     private void Awake()
     {
@@ -39,5 +40,29 @@ public class PlayerControllerExam03 : MonoBehaviour
         {
             Instantiate(projectilePrefab, transform.position, transform.rotation);
         }
+        {
+            
+            if (enableAutoFireMode) 
+            {
+                firetimer += Time.deltaTime; 
+
+                if (firetimer >= autoFireInterval)
+                {
+                    // ยิงกระสุน
+                    Instantiate(projectilePrefab, transform.position, transform.rotation);
+
+                  
+                    firetimer  = 0f;
+                }
+            }
+            else
+            {
+                if (shootAction.triggered)
+                {
+                    Instantiate(projectilePrefab, transform.position, transform.rotation);
+                }
+            }
+        }
+
     }
 }
